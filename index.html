@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caixa Misteriosa - Sorteio</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #6ec6ff, #4a90e2);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #fff;
+  }
+  h1 {
+    margin-top: 40px;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  #box-container {
+    margin-top: 60px;
+  }
+  #mystery-box {
+    width: 200px;
+    height: 200px;
+    background: #ffcc00;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  #mystery-box:hover {
+    transform: scale(1.05);
+  }
+  #result {
+    margin-top: 40px;
+    font-size: 26px;
+    font-weight: bold;
+    display: none;
+  }
+  .rotate {
+    animation: shake 0.6s ease-in-out;
+  }
+  @keyframes shake {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Caixa Misteriosa</h1>
+<p>Clique na caixa para abrir seu prêmio!</p>
+
+<div id="box-container">
+  <div id="mystery-box">🎁</div>
+</div>
+
+<div id="result"></div>
+
+<script>
+  const box = document.getElementById("mystery-box");
+  const result = document.getElementById("result");
+
+  if(localStorage.getItem("alreadyPlayedMystery")){
+    box.style.pointerEvents = "none";
+    result.style.display = "block";
+    result.textContent = localStorage.getItem("mysteryPrize");
+  }
+
+  box.addEventListener("click", () => {
+    if(localStorage.getItem("alreadyPlayedMystery")) return;
+
+    box.classList.add("rotate");
+
+    setTimeout(() => {
+      const random = Math.random();
+      let prize = "";
+
+      if(random < 0.5){
+        prize = "🎉 Parabéns! Você ganhou o primeiro prêmio!";
+      } else {
+        prize = "🎉 Parabéns! Você ganhou o segundo prêmio!";
+      }
+
+      result.textContent = prize;
+      result.style.display = "block";
+
+      localStorage.setItem("alreadyPlayedMystery", "yes");
+      localStorage.setItem("mysteryPrize", prize);
+
+    }, 700);
+  });
+</script>
+
+</body>
+</html>
